@@ -175,7 +175,7 @@ Then("I verify that the user has the loaned books", () => {
 Then("the response should contain the user's details and loaned books", () => {
   cy.get("@getResponse").then((res) => {
     expect(res.body).to.have.property("userId");
-    expect(res.body).to.have.property("userName");
+    expect(res.body).to.have.property("username");
     expect(res.body).to.have.property("books");
     expect(res.body.books).to.be.an("array").that.is.not.empty;
 
