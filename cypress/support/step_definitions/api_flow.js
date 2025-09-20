@@ -52,7 +52,6 @@ Given("I am an authenticated user", () => {
 
 /* ------ When ------ */
 
-//ao criar conta, retorna o userId do usuário
 When("I create a new user", () => {
   const userName = "user_" + Date.now();
   const password = "Senha!" + Date.now();
@@ -61,8 +60,8 @@ When("I create a new user", () => {
       userName: userName,
       password: password,
     }).then((res) => {
-      cy.wrap(res).as("userResponse"); // salva a resposta inteira
-      cy.wrap(res.body.userID).as("userId"); // salva só o ID
+      cy.wrap(res).as("userResponse"); 
+      cy.wrap(res.body.userID).as("userId"); 
       cy.wrap(userName).as("userName");
       cy.wrap(password).as("password");
     });
