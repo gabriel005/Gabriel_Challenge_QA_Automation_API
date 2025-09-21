@@ -11,17 +11,14 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      # Checkout do repositório
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      # Setup do Node.js
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20 # mesma versão que você usa localmente
+          node-version: 20 
 
-      # Cache das dependências (mais rápido nos próximos runs)
       - name: Cache node modules
         uses: actions/cache@v3
         with:
@@ -30,10 +27,8 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-node-
 
-      # Instalar dependências
       - name: Install dependencies
         run: npm ci
 
-      # Rodar Cypress (modo headless)
       - name: Run Cypress tests
         run: npx cypress run
